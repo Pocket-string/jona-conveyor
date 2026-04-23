@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { AppointmentsListServer } from './AppointmentsListServer'
 
 export const metadata = {
-  title: 'Mis Citas | LexAgenda'
+  title: 'Mis Citas | Guides Fabric'
 }
 
 export default async function AppointmentsPage() {

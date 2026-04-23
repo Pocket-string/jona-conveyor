@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { CalendarView } from '@/features/calendar/components/CalendarView'
 
 export const metadata = {
-  title: 'Calendario | LexAgenda'
+  title: 'Calendario | Guides Fabric'
 }
 
 export default async function CalendarPage() {

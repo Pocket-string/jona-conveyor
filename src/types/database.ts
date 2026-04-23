@@ -1,5 +1,5 @@
 // ============================================
-// TIPOS DEL DOMINIO - LexAgenda
+// TIPOS DEL DOMINIO - Guides Fabric
 // ============================================
 
 export type UserRole = 'client' | 'lawyer' | 'admin'
@@ -294,6 +294,34 @@ export function hasPermission(role: UserRole, permission: Permission): boolean {
 }
 
 // ============================================
+// Workspaces (multi-tenant)
+// ============================================
+
+export interface Workspace {
+  id: string
+  name: string
+  slug: string
+  created_at: string
+  updated_at: string
+}
+
+export type WorkspaceMemberRole = 'owner' | 'admin' | 'member'
+
+export interface WorkspaceMember {
+  workspace_id: string
+  user_id: string
+  role: WorkspaceMemberRole
+  created_at: string
+  updated_at: string
+}
+
+export type CreateWorkspaceDTO = Pick<Workspace, 'name' | 'slug'>
+
+export interface WorkspaceWithRole extends Workspace {
+  role: WorkspaceMemberRole
+}
+
+// ============================================
 // Database type para Supabase client
 // ============================================
 
@@ -329,6 +357,16 @@ export interface Database {
         Row: Appointment
         Insert: CreateAppointmentDTO & { client_id: string }
         Update: UpdateAppointmentDTO
+      }
+      workspaces: {
+        Row: Workspace
+        Insert: CreateWorkspaceDTO
+        Update: Partial<Pick<Workspace, 'name' | 'slug'>>
+      }
+      workspace_members: {
+        Row: WorkspaceMember
+        Insert: Omit<WorkspaceMember, 'created_at' | 'updated_at'>
+        Update: Partial<Pick<WorkspaceMember, 'role'>>
       }
     }
   }

@@ -7,6 +7,7 @@ import { createClient } from '@/lib/supabase/client'
 import type { UserRole } from '@/types/database'
 import { useTour } from '@/components/onboarding'
 import { NotificationCenter } from '@/components/notifications/NotificationCenter'
+import { WorkspaceSelector } from '@/features/workspaces/components/WorkspaceSelector'
 
 interface NavItem {
   href: string
@@ -20,15 +21,19 @@ interface NavItem {
 const navItems: NavItem[] = [
   { href: '/dashboard', label: 'Dashboard', icon: HomeIcon, roles: ['admin', 'lawyer', 'client'], tourId: 'dashboard' },
   { href: '/calendar', label: 'Calendario', icon: CalendarViewIcon, roles: ['admin', 'lawyer'], tourId: 'calendar' },
-  { href: '/appointments', label: 'Mis Citas', icon: CalendarIcon, roles: ['admin', 'lawyer', 'client'], tourId: 'appointments' },
-  { href: '/appointments/new', label: 'Nueva Cita', icon: PlusIcon, roles: ['client'] },
-  { href: '/lawyers', label: 'Abogados', icon: BriefcaseIcon, roles: ['admin', 'client'], tourId: 'lawyers' },
+  { href: '/appointments', label: 'Mis Guías', icon: CalendarIcon, roles: ['admin', 'lawyer', 'client'], tourId: 'appointments' },
+  { href: '/appointments/new', label: 'Nueva Guía', icon: PlusIcon, roles: ['client'] },
+  { href: '/lawyers', label: 'Editores', icon: BriefcaseIcon, roles: ['admin', 'client'], tourId: 'lawyers' },
   { href: '/admin/users', label: 'Usuarios', icon: UsersIcon, roles: ['admin'] },
   { href: '/admin/pricing', label: 'Precios', icon: CurrencyIcon, roles: ['admin'] },
   { href: '/admin/analytics', label: 'Analytics', icon: ChartIcon, roles: ['admin'] },
 ]
 
-export function Sidebar() {
+interface SidebarProps {
+  activeWorkspaceId?: string | null
+}
+
+export function Sidebar({ activeWorkspaceId = null }: SidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
   const { startTour } = useTour()
@@ -72,7 +77,7 @@ export function Sidebar() {
   const getRoleBadge = (role: UserRole) => {
     const badges = {
       admin: { label: 'Admin', color: 'bg-secondary-500' },
-      lawyer: { label: 'Abogado', color: 'bg-accent-500' },
+      lawyer: { label: 'Editor', color: 'bg-accent-500' },
       client: { label: 'Cliente', color: 'bg-success-500' },
     }
     return badges[role]
@@ -86,14 +91,17 @@ export function Sidebar() {
       <div className="p-6 border-b border-white/10">
         <Link href="/dashboard" className="flex items-center gap-3">
           <div className="w-10 h-10 bg-secondary-500 rounded-xl flex items-center justify-center">
-            <ScaleIcon className="w-6 h-6 text-white" />
+            <BookIcon className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="font-heading font-semibold text-lg">LexAgenda</h1>
-            <p className="text-xs text-white/60">Gestión Legal</p>
+            <h1 className="font-heading font-semibold text-lg">Guides Fabric</h1>
+            <p className="text-xs text-white/60">Fábrica de Guías</p>
           </div>
         </Link>
       </div>
+
+      {/* Workspace Selector */}
+      <WorkspaceSelector activeWorkspaceId={activeWorkspaceId} />
 
       {/* User Info */}
       <div data-tour="user-profile" className="px-4 py-4 border-b border-white/10">
@@ -296,10 +304,10 @@ function HelpIcon({ className }: { className?: string }) {
   )
 }
 
-function ScaleIcon({ className }: { className?: string }) {
+function BookIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
     </svg>
   )
 }

@@ -8,7 +8,7 @@ import { dashboardService } from '@/features/dashboard/services/dashboardService
 import { OnboardingProvider } from '@/features/onboarding/components'
 
 export const metadata = {
-  title: 'Dashboard | LexAgenda'
+  title: 'Dashboard | Guides Fabric'
 }
 
 export default async function DashboardPage() {

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd:*)",
+      "Bash(ps aux:*)",
+      "WebSearch",
+      "Bash(python:*)",
+      "Bash(which node:*)",
+      "Bash(node:*)",
+      "Bash(find:*)",
+      "mcp__supabase__apply_migration",
+      "Bash(ls:*)",
+      "mcp__supabase__list_tables",
+      "Skill(session-lifecycle)"
+    ]
+  }
+}
