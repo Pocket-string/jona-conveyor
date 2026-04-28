@@ -31,7 +31,8 @@ if pnpm exec tsc --noEmit > /tmp/ssl-tsc-end.log 2>&1; then
   echo -e "  ${G}OK${N}: tsc --noEmit = 0 errores"
   GATE1="OK"
 else
-  ERR_COUNT="$(grep -c 'error TS' /tmp/ssl-tsc-end.log || echo 0)"
+  ERR_COUNT="$(grep -c 'error TS' /tmp/ssl-tsc-end.log 2>/dev/null)"
+  ERR_COUNT="${ERR_COUNT:-0}"
   echo -e "  ${R}FAIL${N}: $ERR_COUNT errores TypeScript"
   echo "  Ver: /tmp/ssl-tsc-end.log"
   echo "  NO cerrar sesion con errores TS — la proxima sesion hereda deuda"

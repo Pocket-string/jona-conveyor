@@ -44,7 +44,8 @@ if command -v pnpm >/dev/null 2>&1; then
     echo -e "  ${G}OK${N}: tsc --noEmit sin errores"
     GATE2="OK"
   else
-    ERR_COUNT="$(grep -c 'error TS' /tmp/ssl-tsc.log || echo 0)"
+    ERR_COUNT="$(grep -c 'error TS' /tmp/ssl-tsc.log 2>/dev/null)"
+    ERR_COUNT="${ERR_COUNT:-0}"
     echo -e "  ${Y}WARN${N}: $ERR_COUNT errores TypeScript preexistentes"
     echo "  (Ver log completo: /tmp/ssl-tsc.log)"
     echo "  Documenta estos errores ANTES de trabajar — no los confundas con propios"

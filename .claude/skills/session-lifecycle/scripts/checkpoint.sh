@@ -24,7 +24,8 @@ if pnpm exec tsc --noEmit > /tmp/ssl-check.log 2>&1; then
   echo -e "  ${G}OK${N} TypeScript"
   STATUS=0
 else
-  ERR="$(grep -c 'error TS' /tmp/ssl-check.log || echo 0)"
+  ERR="$(grep -c 'error TS' /tmp/ssl-check.log 2>/dev/null)"
+  ERR="${ERR:-0}"
   echo -e "  ${R}FAIL${N} TypeScript ($ERR errores) — ver /tmp/ssl-check.log"
   STATUS=1
 fi
