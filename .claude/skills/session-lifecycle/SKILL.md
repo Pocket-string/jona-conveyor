@@ -14,45 +14,34 @@ allowed-tools: Read, Write, Edit, Bash, Grep, Glob
 
 ## Fase 1: Inicializacion (Session Start)
 
-### Gate 1: Estado del Repositorio
+**Comando unico que ejecuta los 4 gates:**
 
 ```bash
-# Verificar que no hay trabajo sucio
-git status
-
-# Verificar rama actual
-git branch --show-current
-
-# Ver ultimos commits para contexto
-git log --oneline -5
+bash .claude/skills/session-lifecycle/scripts/session-start.sh
 ```
+
+El script recorre:
+
+### Gate 1: Estado del Repositorio
+- `git branch --show-current`, `git status --porcelain`, ultimos 5 commits
+- Reporta OK / WARN (working tree sucio) / FAIL (no es repo git)
 
 ### Gate 2: Estado del Build
-
-```bash
-# TypeScript debe compilar sin errores
-pnpm exec tsc --noEmit
-
-# Si falla: documentar errores existentes ANTES de trabajar
-# para no confundir errores propios con heredados
-```
+- `pnpm exec tsc --noEmit` contando errores TS preexistentes
+- Log completo en `/tmp/ssl-tsc.log` para documentar deuda heredada
 
 ### Gate 3: Contexto del Proyecto
+Detecta y reporta (si existen):
+- `CLAUDE.md` — reglas y aprendizajes activos
+- `.claude/memory/MEMORY.md` — memoria del proyecto
+- `BUSINESS_LOGIC.md` — que hace el producto
+- `PRP.md` — requirements vigentes
 
-1. Leer `CLAUDE.md` — reglas y aprendizajes activos
-2. Leer `.claude/memory/MEMORY.md` — memoria del proyecto (si existe)
-3. Leer `BUSINESS_LOGIC.md` — que hace el producto (si existe)
-4. Verificar `npm run dev` funciona
+Leerlos es responsabilidad de Claude despues del gate check.
 
 ### Gate 4: Dev Server
-
-```bash
-# Iniciar servidor si no esta corriendo
-pnpm run dev
-
-# Verificar que responde
-curl -s -o /dev/null -w "%{http_code}" http://localhost:3000
-```
+- Prueba puertos 3000-3006 con `curl`
+- Reporta puerto activo, o indica `pnpm run dev` si esta OFF
 
 ### Output de Inicializacion
 
@@ -81,56 +70,64 @@ Session Iniciada:
 ### Checkpoints (Cada 3-5 cambios significativos)
 
 ```bash
-# Verificar que no se rompio nada
-pnpm exec tsc --noEmit
+# Verificacion rapida: tsc + dirty count
+bash .claude/skills/session-lifecycle/scripts/checkpoint.sh
 
-# Si hay UI changes, verificar visualmente
-npx playwright screenshot http://localhost:3000/[ruta] --output checkpoint.png
+# Con screenshot visual si se modifico UI
+bash .claude/skills/session-lifecycle/scripts/checkpoint.sh --route /dashboard
 ```
+
+El script:
+- Corre `pnpm exec tsc --noEmit` y reporta errores
+- Cuenta archivos modificados sin commitear
+- Si `--route` esta dado y hay dev server, captura screenshot con Playwright
 
 ---
 
 ## Fase 3: Cierre (Session End)
 
-### Gate 1: Build Verification
+**Comando unico que ejecuta los 5 gates:**
 
 ```bash
-# OBLIGATORIO: TypeScript debe pasar
-pnpm exec tsc --noEmit
-
-# OBLIGATORIO: Build de produccion debe funcionar
-pnpm run build
-
-# Si alguno falla: NO cerrar sesion. Arreglar primero.
+bash .claude/skills/session-lifecycle/scripts/session-end.sh
 ```
 
-### Gate 2: Regression Check
-
-Verificar rapidamente las rutas principales:
+**Flags opcionales:**
 
 ```bash
-# Smoke test de rutas criticas
-npx playwright navigate http://localhost:3000
-npx playwright navigate http://localhost:3000/login
-npx playwright navigate http://localhost:3000/dashboard
-# Agregar rutas especificas del proyecto
+# Saltar build de produccion (solo si estas seguro — NO recomendado)
+bash .claude/skills/session-lifecycle/scripts/session-end.sh --skip-build
+
+# Regression check con rutas custom del proyecto
+bash .claude/skills/session-lifecycle/scripts/session-end.sh --routes "/,/login,/dashboard,/billing"
 ```
 
-### Gate 3: Git Status Limpio
+El script recorre:
 
-```bash
-# Ver que quedo pendiente
-git status
+### Gate 1: TypeScript
+- `pnpm exec tsc --noEmit` debe devolver 0 errores
+- FAIL bloquea el cierre
 
-# Si hay cambios no commiteados: preguntar al usuario
-# "Hay cambios sin commitear. Quieres que haga commit?"
-```
+### Gate 2: Build de Produccion
+- `pnpm run build` debe completar sin errores
+- FAIL bloquea el cierre (log en `/tmp/ssl-build.log`)
 
-### Gate 4: Documentar (Si Aplica)
+### Gate 3: Regression Check
+- Auto-detecta dev server en puertos 3000-3006
+- Hace smoke test con `curl` contra cada ruta en `--routes`
+- FAIL si cualquier ruta devuelve 4xx/5xx
 
-- Si se descubrio un bug y se arreglo → documentar en CLAUDE.md como Aprendizaje
-- Si se tomo una decision arquitectonica → documentar en PRP o CLAUDE.md
-- Si el usuario corrigio algo → guardar en `.claude/memory/feedback/`
+### Gate 4: Git Status
+- Reporta archivos sin commitear
+- WARN (no bloqueante) — Claude debe preguntar al usuario si quiere commitear
+
+### Gate 5: Aprendizajes
+- Reporta ultima modificacion de CLAUDE.md
+- Cuenta archivos en `.claude/memory/`
+- Recordatorio para documentar nuevos aprendizajes:
+  - Bug descubierto y arreglado → Aprendizaje en CLAUDE.md
+  - Decision arquitectonica → PRP o CLAUDE.md
+  - Correccion del usuario → `.claude/memory/feedback/`
 
 ### Output de Cierre
 
