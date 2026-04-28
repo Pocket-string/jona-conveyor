@@ -17,13 +17,13 @@ export async function generateMetadata({ params }: PageProps) {
     .single()
 
   if (!lawyer) {
-    return { title: 'Abogado no encontrado | LexAgenda' }
+    return { title: 'Abogado no encontrado | Guides Fabric' }
   }
 
   const profile = Array.isArray(lawyer.profile) ? lawyer.profile[0] : lawyer.profile
 
   return {
-    title: `Agendar cita con ${profile?.full_name || 'Abogado'} | LexAgenda`,
+    title: `Agendar cita con ${profile?.full_name || 'Abogado'} | Guides Fabric`,
     description: `Agenda tu consulta legal con ${profile?.full_name}. Especialidad: ${lawyer.specialty}`
   }
 }

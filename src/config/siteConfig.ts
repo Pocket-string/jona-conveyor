@@ -1,7 +1,7 @@
 // ============================================================
-// SITE CONFIG - Template Reutilizable para Bufetes de Abogados
+// SITE CONFIG - Guides Fabric
 // ============================================================
-// Para personalizar para un nuevo cliente:
+// Para personalizar:
 // 1. Cambiar firmName, founderName, contact, services, team, testimonials
 // 2. Agregar URLs de imágenes reales en los campos imageUrl
 // 3. Ajustar theme.primaryColor si se desea otro color
@@ -122,207 +122,179 @@ export interface SiteConfig {
 }
 
 // ============================================================
-// CONFIGURACIÓN: Irene González - Bufete en Managua, Nicaragua
+// CONFIGURACIÓN: Guides Fabric - Fábrica de Guías Inteligentes
 // ============================================================
 
 export const siteConfig: SiteConfig = {
-  firmName: 'González & Asociados',
-  firmSlogan: 'Nos centramos en las necesidades de su familia',
-  firmDescription: 'Bufete de abogados especializado en derecho de familia en Managua, Nicaragua. Representación legal compasiva y efectiva para proteger lo que más importa.',
-  founderName: 'Irene González',
-  founderTitle: 'Abogada Principal y Fundadora',
-  founderBio: 'Con más de 9 años de experiencia en derecho de familia, la Licda. Irene González ha dedicado su carrera a proteger los derechos e intereses de las familias nicaragüenses. Su enfoque combina un profundo conocimiento legal con una genuina empatía hacia cada cliente, asegurando que cada caso reciba la atención personalizada que merece. Fundadora de González & Asociados, lidera un equipo comprometido con brindar soluciones legales integrales que priorizan el bienestar de la familia.',
-  yearsExperience: 9,
-  yearFounded: 2017,
+  firmName: 'Guides Fabric',
+  firmSlogan: 'Tu fábrica de guías inteligentes',
+  firmDescription: 'Plataforma para crear, organizar y distribuir guías estructuradas con IA. Transforma tu conocimiento en contenido listo para publicar.',
+  founderName: 'Guides Fabric',
+  founderTitle: 'Plataforma de Contenido Inteligente',
+  founderBio: 'Guides Fabric es una plataforma diseñada para creadores de contenido, equipos de documentación y empresas que necesitan producir guías de calidad a escala. Con IA integrada, estructura tu conocimiento en minutos.',
+  yearsExperience: 1,
+  yearFounded: 2026,
 
   contact: {
-    phone: '+50522781234',
-    phoneDisplay: '+505 2278-1234',
-    email: 'contacto@gonzalezabogados.com.ni',
-    address: 'Rotonda El Güegüense, 2 cuadras al sur, Edificio Plaza Sur, Oficina 305',
-    city: 'Managua',
-    country: 'Nicaragua',
-    googleMapsEmbedUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.5!2d-86.27!3d12.13!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDA3JzQ4LjAiTiA4NsKwMTYnMTIuMCJX!5e0!3m2!1ses!2sni!4v1700000000000',
-    whatsappNumber: '+50588881234',
-    officeHours: 'Lunes a Viernes, 8:00 a.m. a 5:00 p.m.',
+    phone: '+10000000000',
+    phoneDisplay: '+1 000-000-0000',
+    email: 'hola@guidesfabric.com',
+    address: 'Remote-first',
+    city: '',
+    country: '',
+    googleMapsEmbedUrl: '',
+    officeHours: 'Lunes a Viernes, 9:00 a.m. a 6:00 p.m.',
   },
 
   social: {
-    facebook: 'https://facebook.com/gonzalezabogadosni',
-    instagram: 'https://instagram.com/gonzalezabogadosni',
-    linkedin: 'https://linkedin.com/company/gonzalezabogadosni',
+    twitter: 'https://twitter.com/guidesfabric',
+    linkedin: 'https://linkedin.com/company/guidesfabric',
   },
 
   navigation: {
     items: [
       { label: 'Inicio', href: '/' },
       {
-        label: 'Derecho de Familia',
-        href: '/servicios',
+        label: 'Funcionalidades',
+        href: '/features',
         children: [
-          { label: 'Divorcio', href: '/servicios#divorcio' },
-          { label: 'Custodia de Menores', href: '/servicios#custodia' },
-          { label: 'Pensión Alimenticia', href: '/servicios#pension' },
-          { label: 'Mediación Familiar', href: '/servicios#mediacion' },
-          { label: 'Violencia Doméstica', href: '/servicios#violencia' },
-          { label: 'Separación Legal', href: '/servicios#separacion' },
+          { label: 'Generador de Guías', href: '/features#generator' },
+          { label: 'Editor Inteligente', href: '/features#editor' },
+          { label: 'Publicacion y Distribucion', href: '/features#publish' },
+          { label: 'Analíticas', href: '/features#analytics' },
         ],
       },
-      { label: 'Equipo Legal', href: '/equipo' },
-      { label: 'Nuestro Enfoque', href: '/#enfoque' },
+      { label: 'Precios', href: '/pricing' },
+      { label: 'Blog', href: '/blog' },
       { label: 'Contacto', href: '/contacto' },
     ],
   },
 
   hero: {
-    headline: 'Nos centramos en las necesidades de su familia',
-    subheadline: 'Representación legal compasiva y efectiva en Managua, Nicaragua. Protegemos lo que más importa para usted y los suyos.',
-    ctaText: 'Agendar Consulta',
-    ctaHref: '/contacto',
+    headline: 'Tu fábrica de guías inteligentes',
+    subheadline: 'Transforma tu conocimiento en guías estructuradas, listas para publicar, en segundos. Con IA integrada y flujos diseñados para equipos.',
+    ctaText: 'Empezar gratis',
+    ctaHref: '/signup',
   },
 
   values: [
     {
-      icon: 'respect',
-      title: 'Respeto y Dignidad',
-      description: 'Nuestros clientes son como una familia. Tratamos cada caso con la dignidad y el respeto que merece.',
+      icon: 'quality',
+      title: 'Calidad estructurada',
+      description: 'Cada guía generada sigue una estructura probada. No más documentos desordenados.',
     },
     {
-      icon: 'quality',
-      title: 'Representación Legal del Más Alto Nivel',
-      description: 'Cada caso recibe dedicación completa. Nos mantenemos a la vanguardia del derecho de familia en Nicaragua.',
+      icon: 'experience',
+      title: 'IA que entiende tu contexto',
+      description: 'El motor de IA aprende de tu base de conocimiento para generar contenido coherente con tu estilo.',
     },
     {
       icon: 'team',
-      title: 'Abogados Dedicados y Experimentados',
-      description: 'Un equipo experimentado comprometido con alcanzar los mejores resultados para cada cliente.',
+      title: 'Pensado para equipos',
+      description: 'Colabora, revisa y publica guías con tu equipo sin fricciones, desde un solo lugar.',
     },
   ],
 
   services: [
     {
-      icon: 'separation',
-      title: 'Separación Legal',
-      slug: 'separacion',
-      shortDescription: 'Los acuerdos de separación son una alternativa mutuamente aceptable y duradera para resolver conflictos de pareja.',
-      fullDescription: 'La separación legal ofrece una alternativa menos adversarial al divorcio, permitiendo a las parejas establecer acuerdos formales sobre custodia, pensión y distribución de bienes mientras evalúan el futuro de su relación. Nuestro equipo facilita este proceso con sensibilidad y profesionalismo, asegurando que los derechos de ambas partes sean protegidos.',
+      icon: 'custom',
+      title: 'Generador de Guías con IA',
+      slug: 'generador',
+      shortDescription: 'Describe el tema y la IA produce una guía estructurada lista para editar y publicar.',
+      fullDescription: 'El generador analiza tu prompt, aplica la estructura óptima para el tipo de contenido y produce una guía completa con secciones, subtítulos y ejemplos. Soporta múltiples formatos de salida: Markdown, HTML, PDF.',
     },
     {
-      icon: 'divorce',
-      title: 'Divorcio',
-      slug: 'divorcio',
-      shortDescription: 'Un divorcio es uno de los aspectos más prácticos del proceso. Podemos ayudarle a navegar cada etapa.',
-      fullDescription: 'Entendemos que el divorcio es un momento difícil. Por eso, nos enfocamos en hacer el proceso lo más claro y eficiente posible. Manejamos todos los aspectos legales incluyendo la división de bienes, acuerdos de custodia, pensión alimenticia y modificaciones post-divorcio. Nuestro objetivo es proteger sus intereses mientras minimizamos el impacto emocional y financiero.',
+      icon: 'custom',
+      title: 'Editor Inteligente',
+      slug: 'editor',
+      shortDescription: 'Edita con asistencia de IA en tiempo real. Sugerencias contextuales mientras escribes.',
+      fullDescription: 'El editor embebido ofrece sugerencias, correcciones de tono, expansión de secciones y reescritura asistida. Compatible con bloques de código, imágenes, callouts y tablas.',
     },
     {
-      icon: 'custody',
-      title: 'Custodia y Manutención de Menores',
-      slug: 'custodia',
-      shortDescription: 'Los intereses de los niños son siempre la máxima prioridad. Podemos ayudarle a proteger el papel que usted desempeña en sus vidas.',
-      fullDescription: 'La custodia de los hijos es uno de los temas más sensibles en el derecho de familia. Trabajamos incansablemente para proteger los derechos de los padres y, sobre todo, el bienestar de los menores. Manejamos casos de custodia compartida, custodia exclusiva, régimen de visitas y modificaciones de acuerdos existentes.',
+      icon: 'custom',
+      title: 'Publicación y Distribución',
+      slug: 'publicacion',
+      shortDescription: 'Publica en tu dominio, exporta a Notion, Confluence o embebe en tu producto.',
+      fullDescription: 'Un clic para publicar en tu portal de documentación. Integraciones nativas con Notion, Confluence, Intercom y webhooks para cualquier destino personalizado.',
     },
     {
-      icon: 'alimony',
-      title: 'Pensión Alimenticia',
-      slug: 'pension',
-      shortDescription: 'Lograr la independencia financiera tras un proceso legal. Determinamos el monto justo de pensión.',
-      fullDescription: 'La pensión alimenticia es un derecho fundamental para asegurar el bienestar de los hijos y, en algunos casos, del cónyuge. Nuestro equipo evalúa cuidadosamente la situación financiera de ambas partes para establecer montos justos y sostenibles. También manejamos casos de incumplimiento y solicitudes de modificación.',
+      icon: 'custom',
+      title: 'Analíticas de Engagement',
+      slug: 'analiticas',
+      shortDescription: 'Descubre qué guías leen más, cuánto tiempo pasan y dónde abandonan.',
+      fullDescription: 'Panel de métricas con vistas únicas, tiempo de lectura promedio, tasa de completitud y mapa de calor por sección. Exporta reportes en CSV para tu equipo.',
     },
     {
-      icon: 'mediation',
-      title: 'Mediación Familiar',
-      slug: 'mediacion',
-      shortDescription: 'Un enfoque personal para resolver conflictos. La mediación ayuda a encontrar soluciones sin ir a juicio.',
-      fullDescription: 'La mediación es una alternativa eficiente y menos conflictiva para resolver disputas familiares. Como mediadores certificados, facilitamos el diálogo entre las partes para alcanzar acuerdos satisfactorios. Este enfoque es especialmente valioso cuando hay hijos involucrados, ya que preserva la relación de co-parentalidad.',
+      icon: 'custom',
+      title: 'Base de Conocimiento',
+      slug: 'knowledge-base',
+      shortDescription: 'Organiza todas tus guías en colecciones. Búsqueda semántica incluida.',
+      fullDescription: 'Crea colecciones temáticas, asigna etiquetas y versiones. La búsqueda semántica encuentra el contenido correcto incluso cuando la consulta no es exacta.',
     },
     {
-      icon: 'domestic-violence',
-      title: 'Violencia Doméstica',
-      slug: 'violencia',
-      shortDescription: 'Se debe considerar la seguridad ante todo. Estamos aquí para proteger sus derechos y su bienestar.',
-      fullDescription: 'La seguridad de nuestros clientes es nuestra prioridad absoluta. Brindamos asistencia legal urgente para obtener medidas de protección, órdenes de restricción y acompañamiento legal integral. Trabajamos en coordinación con organizaciones de apoyo para asegurar que cada persona reciba la protección que necesita.',
+      icon: 'custom',
+      title: 'Colaboración en Equipo',
+      slug: 'colaboracion',
+      shortDescription: 'Roles, revisiones y comentarios. Flujo editorial completo sin salir de la plataforma.',
+      fullDescription: 'Asigna roles (Editor, Revisor, Publicador), solicita revisiones, deja comentarios anclados a secciones específicas y aprueba cambios con un flujo de trabajo configurable.',
     },
   ],
 
   tabs: [
     {
-      title: 'Derecho Colaborativo',
-      content: '¿Pueden usted y su cónyuge considerar su problema de derecho de familia como un "problema por resolver" y no como una "competencia por ganar"? El derecho colaborativo es un proceso legal que permite a las parejas que han decidido separarse resolver sus diferencias fuera de los tribunales. Nuestro equipo facilita negociaciones respetuosas para alcanzar acuerdos que satisfagan las necesidades de ambas partes y sus hijos.',
+      title: 'Para Equipos de Documentacion',
+      content: 'Guides Fabric elimina el cuello de botella de documentar procesos internos. El equipo describe el flujo en lenguaje natural y la IA genera la guía técnica completa, lista para revisión. Reduce el tiempo de creación de documentación en un 70%.',
     },
     {
-      title: 'Divorcio Absoluto',
-      content: 'Cuando la separación definitiva es la mejor opción, nuestro equipo la guía a través de cada etapa del proceso de divorcio en Nicaragua. Nos encargamos de la documentación legal, la distribución equitativa de bienes, los acuerdos de custodia y pensión, asegurando que sus derechos estén protegidos en todo momento. Nuestro enfoque es hacer este proceso lo más eficiente y menos doloroso posible.',
+      title: 'Para Creadores de Contenido',
+      content: 'Transforma tus ideas en guías completas en minutos. Define el tono, la audiencia y el nivel de detalle, y Guides Fabric produce un primer borrador listo para editar. Publica directo en tu blog o portal de documentación.',
     },
     {
-      title: 'Litigio',
-      content: 'Para los casos que requieren la intervención judicial, contamos con amplia experiencia en litigio de derecho de familia ante los tribunales de Managua y toda Nicaragua. Nuestros abogados presentan casos sólidos y bien fundamentados, luchando firmemente por los derechos de nuestros clientes. Cuando la negociación no es posible, la preparación y experiencia en el tribunal hacen la diferencia.',
+      title: 'Para Empresas SaaS',
+      content: 'Mantén tu documentación de producto siempre actualizada. Conecta Guides Fabric a tu pipeline de desarrollo y genera automáticamente guías de release notes, tutoriales de onboarding y FAQs basados en tus cambios.',
     },
   ],
 
   team: [
     {
-      name: 'Irene González',
-      title: 'Abogada Principal y Fundadora',
-      bio: 'Especialista en derecho de familia con más de 9 años de experiencia. Licda. González es reconocida por su enfoque compasivo y su dedicación a proteger los derechos de las familias nicaragüenses. Egresada de la Universidad Centroamericana (UCA) con maestría en Derecho de Familia.',
-      specialties: ['Derecho de Familia', 'Mediación', 'Derecho Colaborativo'],
-    },
-    {
-      name: 'Roberto Martínez',
-      title: 'Abogado Asociado',
-      bio: 'Con 6 años de experiencia en litigio familiar, el Lic. Martínez se especializa en casos de custodia y pensión alimenticia. Su enfoque metódico y su compromiso con cada caso han resultado en numerosos resultados favorables para nuestros clientes.',
-      specialties: ['Custodia de Menores', 'Pensión Alimenticia', 'Litigio'],
-    },
-    {
-      name: 'Carolina Espinoza',
-      title: 'Abogada Asociada',
-      bio: 'Especialista en mediación y resolución alternativa de conflictos. La Licda. Espinoza aporta un enfoque único que prioriza el diálogo y la cooperación, logrando acuerdos duraderos que benefician a todas las partes involucradas.',
-      specialties: ['Mediación Familiar', 'Violencia Doméstica', 'Derecho Colaborativo'],
+      name: 'Equipo Guides Fabric',
+      title: 'Plataforma de Contenido Inteligente',
+      bio: 'Somos un equipo remoto obsesionado con hacer que la creación de guías sea tan simple como tener una conversación. Combinamos IA de última generación con diseño centrado en el usuario.',
+      specialties: ['IA Generativa', 'Documentación Técnica', 'UX Writing'],
     },
   ],
 
   testimonials: [
     {
       name: 'María L.',
-      quote: 'La Licda. González fue la opción perfecta para asesorarme legalmente durante mi divorcio. Escuchó mis preocupaciones, me brindó una opinión honesta y el mejor escenario posible. La recomiendo ampliamente.',
+      quote: 'Reducimos el tiempo de onboarding de clientes en un 60%. Las guías generadas son claras y siempre están actualizadas.',
       rating: 5,
-      caseType: 'Divorcio',
+      caseType: 'Onboarding',
     },
     {
       name: 'Carlos R.',
-      quote: 'Profesionalismo y empatía en cada paso del proceso. El equipo de González & Asociados me ayudó a obtener la custodia compartida de mis hijos. Siempre estuvieron disponibles para responder mis dudas.',
+      quote: 'Nuestro equipo de soporte ahora crea guías de troubleshooting en minutos. La calidad es consistente y el tono siempre es el correcto.',
       rating: 5,
-      caseType: 'Custodia',
+      caseType: 'Soporte Técnico',
     },
     {
       name: 'Ana P.',
-      quote: 'Excelente atención y resultados. La mediación que facilitaron nos permitió llegar a un acuerdo justo sin necesidad de ir a juicio. Un equipo verdaderamente comprometido con el bienestar de la familia.',
+      quote: 'Lo que antes tomaba una semana ahora lo tenemos en un día. Guides Fabric cambió completamente nuestro flujo editorial.',
       rating: 5,
-      caseType: 'Mediación',
-    },
-    {
-      name: 'José M.',
-      quote: 'En un momento muy difícil, encontré en González & Asociados el apoyo legal y humano que necesitaba. Su experiencia en pensión alimenticia fue fundamental para proteger los derechos de mis hijos.',
-      rating: 5,
-      caseType: 'Pensión Alimenticia',
-    },
-    {
-      name: 'Laura S.',
-      quote: 'Contraté a la Licda. González para un caso de violencia doméstica. Su rapidez para actuar y su conocimiento de la ley me dieron la protección que necesitaba. Eternamente agradecida.',
-      rating: 5,
-      caseType: 'Violencia Doméstica',
+      caseType: 'Contenido Editorial',
     },
   ],
 
   booking: {
     enabled: true,
-    ctaText: 'Agendar Consulta Gratuita',
+    ctaText: 'Solicitar Demo',
   },
 
   seo: {
-    siteTitle: 'González & Asociados | Derecho de Familia en Managua, Nicaragua',
-    titleTemplate: '%s | González & Asociados',
-    defaultDescription: 'Bufete de abogados especializado en derecho de familia en Managua, Nicaragua. Divorcio, custodia, pensión alimenticia, mediación. Consulta gratuita.',
-    locale: 'es_NI',
+    siteTitle: 'Guides Fabric | Fabrica de Guias Inteligentes',
+    titleTemplate: '%s | Guides Fabric',
+    defaultDescription: 'Crea, organiza y publica guías estructuradas con IA. La plataforma para equipos que necesitan documentación de calidad a escala.',
+    locale: 'es',
   },
 
   legal: {

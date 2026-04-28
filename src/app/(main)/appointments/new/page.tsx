@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { BookingWizard } from '@/features/booking/components/BookingWizard'
 
 export const metadata = {
-  title: 'Nueva Cita | LexAgenda'
+  title: 'Nueva Cita | Guides Fabric'
 }
 
 interface PageProps {

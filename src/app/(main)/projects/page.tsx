@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { ProjectsList } from '@/features/projects/components/ProjectsList'
 
 export const metadata = {
-  title: 'Proyectos | LexAgenda'
+  title: 'Proyectos | Guides Fabric'
 }
 
 export default async function ProjectsPage() {

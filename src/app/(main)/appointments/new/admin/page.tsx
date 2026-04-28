@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { AdminBookingForm } from '@/features/booking/components/AdminBookingForm'
 
 export const metadata = {
-  title: 'Nueva Cita (Admin) | LexAgenda'
+  title: 'Nueva Cita (Admin) | Guides Fabric'
 }
 
 export default async function AdminNewAppointmentPage() {

@@ -31,6 +31,17 @@
         "SUPABASE_ACCESS_TOKEN": "YOUR_SUPABASE_ACCESS_TOKEN"
       }
     },
+    "dokploy": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "dokploy-mcp@latest"
+      ],
+      "env": {
+        "DOKPLOY_API_URL": "YOUR_DOKPLOY_URL/api",
+        "DOKPLOY_API_TOKEN": "YOUR_DOKPLOY_API_KEY"
+      }
+    },
     "brave-search": {
       "command": "npx",
       "args": [
@@ -71,6 +82,26 @@
         "-y",
         "@modelcontextprotocol/server-sequential-thinking"
       ]
+    },
+    "_comment_google": "--- GOOGLE MCPs (Opcionales) --- Descomentar/agregar solo si el proyecto los necesita",
+    "firebase": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firebase-tools@latest",
+        "mcp"
+      ]
+    },
+    "google-workspace": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@anthropic-ai/google-workspace-mcp@latest"
+      ],
+      "env": {
+        "GOOGLE_CLIENT_ID": "YOUR_GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET": "YOUR_GOOGLE_CLIENT_SECRET"
+      }
     }
   }
 }
